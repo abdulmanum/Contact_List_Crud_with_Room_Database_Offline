@@ -15,24 +15,6 @@ import com.example.contacts.R;
 
 import java.util.List;
 
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-
-import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import androidx.recyclerview.widget.RecyclerView;
-
-import java.util.List;
-
 public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactViewHolder> {
 
     private final LayoutInflater mInflater;
@@ -50,6 +32,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         View itemView = mInflater.inflate(R.layout.list_item_contact, parent, false);
         return new ContactViewHolder(itemView);
     }
+
     @Override
     public void onBindViewHolder(@NonNull ContactViewHolder holder, int position) {
         if (mContacts != null) {
@@ -75,12 +58,14 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
             }
         });
     }
+
     @Override
     public int getItemCount() {
         if (mContacts != null)
             return mContacts.size();
         else return 0;
     }
+
     public interface OnContactClickListener {
         void onEditClick(Contact contact);
 
@@ -96,7 +81,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         private final TextView textViewName;
         private final TextView textViewEmail;
         private final TextView textViewPhone;
-        private final ImageView img_edit,img_delete;
+        private final ImageView img_edit, img_delete;
 
         private ContactViewHolder(View itemView) {
             super(itemView);
@@ -107,7 +92,6 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
             img_delete = itemView.findViewById(R.id.img_delete);
         }
     }
-
 
 
 }
